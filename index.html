@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos | Tema Vermelho</title>
+    <style>
+        /* Variáveis de Cores - Tema Vermelho */
+        :root {
+            --primary-red: #d32f2f; 
+            --dark-red: #b71c1c;    
+            --light-red: #ffebee;   
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f9f9f9;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho (Header) */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        /* Espaço da Logo */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 60px;
+            max-width: 100%;
+            object-fit: contain;
+            /* O pontilhado e o fundo cinza foram removidos daqui */
+        }
+
+        /* Links do Menu */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        /* BANNER PRINCIPAL COM IMAGEM BORRADA */
+        .page-header {
+            position: relative;
+            padding: 80px 0;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-red);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* IMAGEM DE FUNDO E EFEITO BORRADO */
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: -10px; 
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            /* LINK DA IMAGEM ABAIXO */
+            background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1920&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            filter: blur(5px) brightness(0.4); 
+            z-index: -1; 
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            color: var(--white);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .page-header p {
+            color: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            font-size: 16px;
+        }
+
+        /* Seções de Categorias */
+        .category-section {
+            padding: 60px 0;
+        }
+
+        .category-title {
+            font-size: 28px;
+            color: var(--primary-red);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-red);
+            padding-left: 15px;
+        }
+
+        .subcategory-title {
+            font-size: 22px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+
+        /* Grid de Produtos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Cartão do Produto */
+        .product-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(211, 47, 47, 0.15);
+            border-color: var(--primary-red);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background-color: #eeeeee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .product-details {
+            list-style: none;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .product-details li {
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .product-details strong {
+            color: var(--text-dark);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 5px solid var(--primary-red);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Menu -->
+    <header>
+        <div class="container navbar">
+            <!-- ESPAÇO DA LOGO -->
+            <a href="#" class="logo-container">
+                <!-- Substitua o link do src=" " abaixo pelo arquivo/imagem da sua logo -->
+                <img src="Design sem nome (1).png" alt="Logo da Empresa" class="logo-img">
+            </a>
+
+            <!-- MENU DE NAVEGAÇÃO -->
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#" style="color: var(--primary-red);">Produtos</a></li>
+                <li><a href="#">Catálogos</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Banner Principal com Fundo Borrado -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Nossos Produtos</h1>
+            <p>Uma linha pensada nos mínimos detalhes: resistentes, com alta transparência e vedação segura. Mais qualidade e confiança na hora de servir.</p>
+        </div>
+    </section>
+
+    <!-- Conteúdo dos Produtos -->
+    <main class="container">
+        
+        <section class="category-section">
+            <h2 class="category-title">COPOS E MOLHOS</h2>
+            
+            <h3 class="subcategory-title">Copos Pet Transparentes</h3>
+            <div class="products-grid">
+                
+                <div class="product-card">
+                    <div class="product-image">[ Imagem do Copo ]</div>
+                    <div class="product-info">
+                        <h3>F9225 | 250ml</h3>
+                        <ul class="product-details">
+                            <li><span>Cód. do produto:</span> <strong>F9225 250ML</strong></li>
+                            <li><span>Tamanho:</span> <strong>ø 9,2 X 7,2 cm</strong></li>
+                            <li><span>Material:</span> <strong>PET</strong></li>
+                            <li><span>Qtd. por caixa:</span> <strong>400 un</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">[ Imagem do Copo ]</div>
+                    <div class="product-info">
+                        <h3>F9230 | 300ml</h3>
+                        <ul class="product-details">
+                            <li><span>Cód. do produto:</span> <strong>F9230 300 ML</strong></li>
+                            <li><span>Tamanho:</span> <strong>ø 9,2 X 8,3 cm</strong></li>
+                            <li><span>Material:</span> <strong>PET</strong></li>
+                            <li><span>Qtd. por caixa:</span> <strong>400 un</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">[ Imagem do Copo ]</div>
+                    <div class="product-info">
+                        <h3>F9240 | 400ml</h3>
+                        <ul class="product-details">
+                            <li><span>Cód. do produto:</span> <strong>F9240 400 ML</strong></li>
+                            <li><span>Tamanho:</span> <strong>ø 9,2 X 10,7 cm</strong></li>
+                            <li><span>Material:</span> <strong>PET</strong></li>
+                            <li><span>Qtd. por caixa:</span> <strong>400 un</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <h3 class="subcategory-title">Tampas para Copos Pet</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">[ Imagem da Tampa ]</div>
+                    <div class="product-info">
+                        <h3>TP92B | Bolha</h3>
+                        <ul class="product-details">
+                            <li><span>Cód. do produto:</span> <strong>TP92B tampa bolha</strong></li>
+                            <li><span>Tamanho:</span> <strong>ø 9,7 X 5 cm</strong></li>
+                            <li><span>Material:</span> <strong>PET CRISTAL</strong></li>
+                            <li><span>Qtd. por caixa:</span> <strong>400 un</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="category-section" style="padding-top: 0;">
+            <h2 class="category-title">BANDEJAS EPS</h2>
+            <p style="margin-bottom: 20px; color: var(--text-light);">Uma linha completa de embalagens que além de seguras, ajudam a destacar os seus produtos.</p>
+            
+            <h3 class="subcategory-title">Linha Standard Rasas</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">[ Imagem da Bandeja ]</div>
+                    <div class="product-info">
+                        <h3>FR 01 BRANCA</h3>
+                        <ul class="product-details">
+                            <li><span>Cód. do produto:</span> <strong>FR01</strong></li>
+                            <li><span>Tamanho:</span> <strong>15 x 15 x 1,5 cm</strong></li>
+                            <li><span>Material:</span> <strong>EPS</strong></li>
+                            <li><span>Qtd. por fardo:</span> <strong>400 un.</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">[ Imagem da Bandeja ]</div>
+                    <div class="product-info">
+                        <h3>FR 01 PRETA</h3>
+                        <ul class="product-details">
+                            <li><span>Cód. do produto:</span> <strong>FR01 PR</strong></li>
+                            <li><span>Tamanho:</span> <strong>15 x 15 x 1,5 cm</strong></li>
+                            <li><span>Material:</span> <strong>EPS</strong></li>
+                            <li><span>Qtd. por fardo:</span> <strong>400 un.</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Todos os direitos reservados. Design em Vermelho.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
